@@ -1,0 +1,86 @@
+﻿@model IEnumerable<NoteManager.Models.Note>
+
+@{
+    ViewData["Title"] = "Notes";
+}
+
+<h1>Notes</h1>
+
+@if (User.IsInRole("Admin"))
+{
+    <a asp-action="Create" class="btn btn-primary mb-3">
+        Create Note
+    </a>
+}
+
+@if (!Model.Any())
+{
+    <p>No notes have been created yet.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+        @foreach (var note in Model)
+        {
+            <div class="col">
+                <div class="card h-100">
+
+                    <div class="card-body">
+
+                        <div class="d-flex align-items-center gap-3 mb-3">
+
+                            <h2 class="card-title h5 mb-0">@note.Title</h2>
+
+                            @if (!string.IsNullOrEmpty(note.ImageFileName))
+                            {
+                                <img src="~/uploads/@note.ImageFileName"
+                                     alt="Attachment for @note.Title"
+                                     class="rounded flex-shrink-0"
+                                     style="width: 80px; height: 80px; object-fit: cover;" />
+                            }
+
+                        </div>
+
+                        <p class="card-text">
+                            @(note.Content.Length > 150
+                                ? note.Content.Substring(0, 150) + "..."
+                                : note.Content)
+                        </p>
+
+                        <p class="text-muted small">
+                            Created: @note.CreatedAt.ToString("MMM dd, yyyy")
+                        </p>
+
+                    </div>
+
+                    <div class="card-footer">
+
+                        <a asp-action="Details"
+                           asp-route-id="@note.Id"
+                           class="btn btn-primary">
+                            View
+                        </a>
+
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <a asp-action="Edit"
+                               asp-route-id="@note.Id"
+                               class="btn btn-warning">
+                                Edit
+                            </a>
+
+                            <a asp-action="Delete"
+                               asp-route-id="@note.Id"
+                               class="btn btn-danger">
+                                Delete
+                            </a>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+}

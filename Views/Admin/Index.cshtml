@@ -1,0 +1,15 @@
+﻿@{
+    ViewData["Title"] = "Administration";
+}
+
+<h1>Administration</h1>
+
+<p>Welcome, @User.Identity?.Name!</p>
+
+<p>Manage application content from this area.</p>
+
+<a asp-controller="Notes"
+    asp-action="Index"
+    class="btn btn-primary">
+        Manage Notes
+</a>

@@ -1,0 +1,71 @@
+﻿@model NoteManager.ViewModels.NoteViewModel
+@inject Microsoft.Extensions.Options.IOptionsSnapshot<NoteManager.Options.SiteOptions> SiteOptions
+
+@{
+    ViewData["Title"] = "Create Note";
+}
+
+<h1>Create Note</h1>
+
+<form asp-action="Create"
+      method="post"
+      asp-antiforgery="true"
+      enctype="multipart/form-data">
+
+    <div asp-validation-summary="ModelOnly"
+         class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label"></label>
+
+        <input asp-for="Title" class="form-control" />
+
+        <span asp-validation-for="Title"
+              class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Content" class="form-label"></label>
+
+        <textarea asp-for="Content"
+                  class="form-control"
+                  rows="8"></textarea>
+
+        <span asp-validation-for="Content"
+              class="text-danger"></span>
+    </div>
+
+    @if (SiteOptions.Value.EnableImageAttachments)
+    {
+        <div class="mb-3">
+            <label asp-for="Image" class="form-label">
+                Image Attachment
+            </label>
+
+            <input asp-for="Image"
+                   type="file"
+                   class="form-control"
+                   accept=".jpg,.png" />
+
+            <div class="form-text">
+                Optional. JPG or PNG, smaller than 2 MB.
+            </div>
+
+            <span asp-validation-for="Image"
+                  class="text-danger"></span>
+        </div>
+    }
+
+    <button type="submit" class="btn btn-primary">
+        Create Note
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Cancel
+    </a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

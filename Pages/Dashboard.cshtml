@@ -1,0 +1,86 @@
+﻿@page
+@model NoteManager.Pages.DashboardModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1>Dashboard</h1>
+
+<p class="text-muted">
+    Overview of your NoteManager application.
+</p>
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Total Notes</h2>
+                <p class="display-4">@Model.TotalNotes</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Notes With Images</h2>
+                <p class="display-4">@Model.NotesWithImages</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Notes Without Images</h2>
+                <p class="display-4">@Model.NotesWithoutImages</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<h2>Recent Notes</h2>
+
+@if (!Model.RecentNotes.Any())
+{
+    <p>No notes have been created yet.</p>
+}
+else
+{
+    <div class="list-group mb-3">
+
+        @foreach (var note in Model.RecentNotes)
+        {
+            <a asp-controller="Notes"
+               asp-action="Details"
+               asp-route-id="@note.Id"
+               class="list-group-item list-group-item-action">
+
+                <div class="d-flex justify-content-between">
+                    <h3 class="h5 mb-1">@note.Title</h3>
+
+                    <small>
+                        @note.CreatedAt.ToString("MMM dd, yyyy")
+                    </small>
+                </div>
+
+                <p class="mb-1">
+                    @(note.Content.Length > 100
+                        ? note.Content.Substring(0, 100) + "..."
+                        : note.Content)
+                </p>
+
+            </a>
+        }
+
+    </div>
+}
+
+<a asp-controller="Notes"
+   asp-action="Index"
+   class="btn btn-primary">
+    Browse All Notes
+</a>
